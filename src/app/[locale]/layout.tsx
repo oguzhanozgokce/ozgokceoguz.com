@@ -9,9 +9,10 @@ import { LocaleSuggestion } from '@/components/layout/locale-suggestion';
 import { Providers } from '@/components/layout/providers';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
+import { VisitCounter } from '@/components/layout/visit-counter';
 import { isAppLocale, locales } from '@/i18n/routing';
 import { appearanceScript } from '@/lib/appearance-script';
-import { siteUrl } from '@/lib/site';
+import { counterUrl, siteUrl } from '@/lib/site';
 import '@/app/globals.css';
 
 interface LocaleLayoutProps {
@@ -81,6 +82,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             <main id="main">{children}</main>
             <SiteFooter />
             <LocaleSuggestion />
+            {counterUrl ? <VisitCounter address={counterUrl} /> : null}
           </Providers>
         </NextIntlClientProvider>
       </body>

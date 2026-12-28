@@ -36,7 +36,8 @@ interface Command {
   icon: ReactNode;
   hint?: string;
   keepOpen?: boolean;
-  run: () => void;
+  link?: { href: string; target?: string; rel?: string; download?: boolean };
+  run?: () => void;
 }
 
 const item =
@@ -120,7 +121,7 @@ export default function CommandDialog({
           id: 'cv',
           label: labels.cv,
           icon: <icons.download />,
-          run: () => window.location.assign(profile.cv[locale]),
+          link: { href: profile.cv[locale], download: true },
         },
       ],
     },
@@ -134,7 +135,7 @@ export default function CommandDialog({
         id: link.id,
         label: link.label,
         icon: <icons.northEast />,
-        run: () => window.open(link.href, '_blank', 'noopener,noreferrer'),
+        link: { href: link.href, target: '_blank', rel: 'noopener noreferrer' },
       })),
     },
   ];
@@ -147,7 +148,7 @@ export default function CommandDialog({
     const command = commands.get(key);
     if (!command) return;
     if (!command.keepOpen) onOpenChange(false);
-    command.run();
+    command.run?.();
   }
 
   return (
@@ -188,6 +189,7 @@ export default function CommandDialog({
                   id={command.id}
                   textValue={command.label}
                   className={item}
+                  {...command.link}
                 >
                   <span className="flex size-5 shrink-0 items-center justify-center text-on-surface-variant [&_svg]:size-4">
                     {command.icon}
