@@ -52,6 +52,7 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://ozgokceoguz.com' }}
+          NEXT_PUBLIC_COUNTER_URL: ${{ vars.COUNTER_URL }}
 
       - name: Assert the site was exported
         run: |
