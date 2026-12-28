@@ -32,6 +32,7 @@ Open `http://localhost:3000/tr/`. `npm run build` writes the static site to `out
 - GitHub numbers are a committed snapshot in `content/generated/github.json`. Refresh it with `GITHUB_TOKEN=$(gh auth token) npm run data:github`; without a token the snapshot is kept.
 - Add a Highwren component with `npx shadcn@4.23.0 add @ds/<name>`.
 - Language is resolved in this order: the locale in the URL, the visitor's saved choice, the browser languages, then English. Location is never used.
+- Visits are counted without cookies when `NEXT_PUBLIC_COUNTER_URL` is set at build time: one view per page and one click per known link (`src/lib/visits.ts`). Without it nothing is sent and the footer note is left out. Open `/?beni-sayma` once in a browser to leave it out of the count.
 - No secrets belong in this repository. `npm run check:secrets` scans every tracked file and is part of `npm run check`. Local values go in `.env.local` (see `.env.example`).
 
 ## Branches and releases
@@ -44,7 +45,7 @@ Open `http://localhost:3000/tr/`. `npm run build` writes the static site to `out
 
 ## Deploying
 
-- The workflow needs the repository secrets `HOSTINGER_FTP_SERVER`, `HOSTINGER_FTP_USERNAME` and `HOSTINGER_FTP_PASSWORD`. `GH_STATS_TOKEN` (read:user) is optional and refreshes the GitHub numbers on every build and once a week.
+- The workflow needs the repository secrets `HOSTINGER_FTP_SERVER`, `HOSTINGER_FTP_USERNAME` and `HOSTINGER_FTP_PASSWORD`. The repository variable `COUNTER_URL` is optional and switches the visit counter on. `GH_STATS_TOKEN` (read:user) is optional and refreshes the GitHub numbers on every build and once a week.
 - The server also hosts a PHP API under `/api`, kept in a separate private repository. Every deploy excludes `api/**`, so the sync never uploads or deletes it.
 - Without CI: put `FTP_*` in `.env.local`, then `npm run build && npm run deploy:dry`, and `npm run deploy:live` once the list looks right. It uses the same sync engine and state file as the workflow.
 
