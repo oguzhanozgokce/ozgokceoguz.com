@@ -57,7 +57,7 @@ interface Response {
       };
     };
   };
-  errors?: { message: string }[];
+  errors?: { type?: string; message: string }[];
 }
 
 if (!token) {
@@ -77,6 +77,11 @@ if (!response.ok || !payload.data) {
   const reason = payload.errors?.map((error) => error.message).join('; ') ?? response.statusText;
   console.log(`github: request failed (${reason}), keeping the committed snapshot`);
   process.exit(0);
+}
+
+if (payload.errors?.length) {
+  const kinds = [...new Set(payload.errors.map((error) => error.type ?? 'unknown'))];
+  console.log(`github: ${payload.errors.length} partial errors (${kinds.join(', ')})`);
 }
 
 const { user } = payload.data;
@@ -112,4 +117,6 @@ const snapshot = {
 await mkdir(new URL('./', target), { recursive: true });
 await writeFile(target, `${JSON.stringify(snapshot)}\n`);
 
-console.log(`github: ${snapshot.total} contributions, ${snapshot.weeks.length} weeks`);
+console.log(
+  `github: ${snapshot.total} contributions, ${snapshot.weeks.length} weeks, languages of ${user.repositories.nodes.length} repositories`,
+);
