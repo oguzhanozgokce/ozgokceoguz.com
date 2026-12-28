@@ -39,7 +39,7 @@ Open `http://localhost:3000/tr/`. `npm run build` writes the static site to `out
 
 - Work happens on `develop`, directly or through feature branches. Every push and pull request runs the checks and a build (`.github/workflows/ci.yml`).
 - `main` only receives pull requests, and the `Verify` check has to pass first.
-- A merge into `main` builds, deploys, then tags the deployed commit as `vYYYY.MM.DD.N` and attaches the built site as `site.zip` (`.github/workflows/deploy.yml`).
+- A merge into `main` builds, deploys, then tags the deployed commit as `vYYYY.MM.DD.N` and attaches the built site as `site.zip` (`.github/workflows/deploy.yml`). The weekly run publishes `main` again with fresh GitHub numbers; it never publishes `develop`.
 - To roll back, run the Deploy workflow by hand with an older release tag as `ref`. Tick dry-run first to see what would change on the server.
 - `scripts/protect-branches.sh owner/name` applies these branch and tag rules to a repository.
 
